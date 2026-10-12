@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy 18th Birthday, Kam! 🎂</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary: #d4a574;
+        --secondary: #8b6f47;
+        --accent: #e8c4a0;
+        --dark: #2c2416;
+        --light: #fdf8f3;
+        --pink: #ffb3ba;
+      }
+
+      body {
+        font-family: "Crimson Text", serif;
+        background: linear-gradient(135deg, #fdf8f3 0%, #f5ebe0 100%);
+        color: var(--dark);
+        overflow-x: hidden;
+        line-height: 1.6;
+      }
+
+      .bg-decoration {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.4;
+      }
+
+      .bg-decoration::before {
+        content: "";
+        position: absolute;
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+        top: -100px;
+        right: -100px;
+        border-radius: 50%;
+        animation: float 20s ease-in-out infinite;
+      }
+
+      .bg-decoration::after {
+        content: "";
+        position: absolute;
+        width: 300px;
+        height: 300px;
+        background: radial-gradient(circle, var(--pink) 0%, transparent 70%);
+        bottom: -80px;
+        left: -80px;
+        border-radius: 50%;
+        animation: float 15s ease-in-out infinite reverse;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translate(0, 0) scale(1);
+        }
+        50% {
+          transform: translate(30px, -30px) scale(1.1);
+        }
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 60px 30px;
+        position: relative;
+        z-index: 1;
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 80px;
+        animation: fadeInDown 1s ease-out;
+      }
+
+      .strike-through {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2.5rem, 8vw, 5rem);
+        font-weight: 900;
+        color: var(--dark);
+        position: relative;
+        display: inline-block;
+        margin-bottom: 40px;
+        letter-spacing: -2px;
+      }
+
+      .strike-through::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: -10%;
+        width: 120%;
+        height: 8px;
+        background: var(--pink);
+        transform: translateY(-50%) rotate(-2deg);
+        animation: strikeThrough 1.5s ease-out 0.5s both;
+      }
+
+      @keyframes strikeThrough {
+        from {
+          width: 0;
+        }
+        to {
+          width: 120%;
+        }
+      }
+
+      .subtitle {
+        font-family: "Crimson Text", serif;
+        font-size: clamp(1.2rem, 3vw, 1.8rem);
+        color: var(--secondary);
+        font-style: italic;
+        margin-top: 30px;
+      }
+
+      .timeline {
+        position: relative;
+        padding: 40px 0;
+      }
+
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 3px;
+        background: linear-gradient(
+          to bottom,
+          var(--accent) 0%,
+          var(--primary) 50%,
+          var(--secondary) 100%
+        );
+        transform: translateX(-50%);
+      }
+
+      .timeline-item {
+        position: relative;
+        margin-bottom: 80px;
+        opacity: 0;
+        animation: fadeInUp 0.8s ease-out forwards;
+      }
+
+      .timeline-item:nth-child(1) {
+        animation-delay: 0.2s;
+      }
+      .timeline-item:nth-child(2) {
+        animation-delay: 0.4s;
+      }
+      .timeline-item:nth-child(3) {
+        animation-delay: 0.6s;
+      }
+      .timeline-item:nth-child(4) {
+        animation-delay: 0.8s;
+      }
+      .timeline-item:nth-child(5) {
+        animation-delay: 1s;
+      }
+      .timeline-item:nth-child(6) {
+        animation-delay: 1.2s;
+      }
+      .timeline-item:nth-child(7) {
+        animation-delay: 1.4s;
+      }
+      .timeline-item:nth-child(8) {
+        animation-delay: 1.6s;
+      }
+      .timeline-item:nth-child(9) {
+        animation-delay: 1.8s;
+      }
+      .timeline-item:nth-child(10) {
+        animation-delay: 2s;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .timeline-item:nth-child(odd) .timeline-content {
+        margin-left: 0;
+        margin-right: auto;
+        padding-right: 60px;
+        text-align: right;
+      }
+
+      .timeline-item:nth-child(even) .timeline-content {
+        margin-left: auto;
+        margin-right: 0;
+        padding-left: 60px;
+        text-align: left;
+      }
+
+      .timeline-content {
+        width: 50%;
+        background: rgba(255, 255, 255, 0.9);
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        border: 2px solid var(--accent);
+        transition: all 0.3s ease;
+        backdrop-filter: blur(10px);
+      }
+
+      .timeline-content:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 50px rgba(0, 0, 0, 0.12);
+        border-color: var(--primary);
+      }
+
+      .timeline-dot {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        width: 24px;
+        height: 24px;
+        background: var(--primary);
+        border: 4px solid var(--light);
+        border-radius: 50%;
+        transform: translateX(-50%);
+        box-shadow: 0 0 0 4px var(--accent);
+        z-index: 2;
+        animation: pulse 2s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          box-shadow:
+            0 0 0 4px var(--accent),
+            0 0 0 0 var(--primary);
+        }
+        50% {
+          box-shadow:
+            0 0 0 4px var(--accent),
+            0 0 0 8px rgba(212, 165, 116, 0.3);
+        }
+      }
+
+      .month {
+        font-family: "Playfair Display", serif;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 12px;
+        letter-spacing: 1px;
+      }
+
+      .description {
+        font-size: 1.1rem;
+        color: var(--dark);
+        line-height: 1.8;
+      }
+
+      .final-message {
+        margin-top: 100px;
+        text-align: center;
+        padding: 60px 40px;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 179, 186, 0.2) 0%,
+          rgba(232, 196, 160, 0.2) 100%
+        );
+        border-radius: 30px;
+        border: 3px solid var(--accent);
+        position: relative;
+        animation: fadeIn 1s ease-out 2.2s both;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .final-message::before {
+        content: "♥";
+        position: absolute;
+        top: -30px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 3rem;
+        color: var(--pink);
+        animation: heartbeat 1.5s ease-in-out infinite;
+      }
+
+      @keyframes heartbeat {
+        0%,
+        100% {
+          transform: translateX(-50%) scale(1);
+        }
+        25% {
+          transform: translateX(-50%) scale(1.2);
+        }
+        50% {
+          transform: translateX(-50%) scale(1);
+        }
+      }
+
+      .final-message h2 {
+        font-family: "Playfair Display", serif;
+        font-size: 2.5rem;
+        color: var(--secondary);
+        margin-bottom: 30px;
+        font-weight: 900;
+      }
+
+      .final-message p {
+        font-size: 1.3rem;
+        line-height: 2;
+        color: var(--dark);
+        max-width: 700px;
+        margin: 0 auto;
+      }
+
+      @media (max-width: 768px) {
+        .timeline::before {
+          left: 20px;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content,
+        .timeline-item:nth-child(even) .timeline-content {
+          width: calc(100% - 60px);
+          margin-left: 60px;
+          margin-right: 0;
+          padding: 25px;
+          text-align: left;
+        }
+
+        .timeline-dot {
+          left: 20px;
+        }
+
+        .strike-through::after {
+          height: 6px;
+        }
+
+        .final-message {
+          padding: 40px 25px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg-decoration"></div>
+
+    <div class="container">
+      <header>
+        <h1 class="strike-through">APRIL 2025<br />NEVER HAPPENED</h1>
+        <p class="subtitle">Our Bullshit Through Time ✨</p>
+      </header>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="month">May 2025</div>
+            <p class="description">
+              Ahhh the month we met. You were a nice person, too nice, little
+              did I know the god damn lore me and this whiney lesbian I hyped up
+              made.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="month">June 2025</div>
+            <p class="description">
+              I never got hacked...Idk what you're talking about..Check for
+              dementia why don't ya. But hey I got this new girlfriend, you got
+              a girlfriend, WE ARE LIVING THE DREAM!
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="month">July 2025</div>
+            <p class="description">
+              The MINECRAFT PHAAAASEE, also you got a job I guess that's cool
+              too and were very into Breaking Bad. You were very active I loved
+              that month, not because my best friend was talking to me a lot or
+              anything hmph.
+            </p>
+            <h6>kms</h6>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="month">August 2025</div>
+            <p class="description">
+              I became 18, an official adult aka PEDOPH-. Kam btw Mike is dead,
+              very dead. We be crafting and I got introduced to your british
+              friends. And the start of SOMBOOOOOLLLLL, this was also a really
+              amazing month also not cause you were talking to me more than
+              usual or anything.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="month">September 2025</div>
+            <p class="description">
+              VCing together everyday just for nothing but funsies was really
+              enjoyable, made me appreciate your friendship. Also the cracks in
+              your job really appeared then...
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="month">October 2025</div>
+            <p class="description">
+              I hated this month, you made it easier to swallow. I really
+              appreciate you for that kam.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="month">November 2025</div>
+            <p class="description">
+              Job troubles, friend troubles, trust troubles. We went through it
+              together, I always got your back.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="month">December 2025</div>
+            <p class="description">
+              The end of the year, MHA MHA MHA MHA. You explaining why gay Deku
+              and Bakugo are canon was very entertaining, made me very happy.
+              Thank you for spending that time with me &#9786;
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="month">January 2026</div>
+            <p class="description">
+              A new book in our Friendship. The year started kinda badly, but we
+              made it through. You finally quit your job! A fresh start, I'm so
+              proud of you.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="month">February 2026</div>
+            <p class="description">
+              Now you are 18, Now it has been a year since we met. We went
+              through so much together, and I wouldn't trade our friendship for
+              anything.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="final-message">
+        <h2>Happy 18th Birthday, Kam!</h2>
+        <p>
+          I just want you to know how much your friendship genuinely means to
+          me. You’ve been a constant source of comfort, laughter, and strength
+          in my life, and I don’t think I say that enough. Some of my favorite
+          memories are the simple ones with you, the random talks, the dumb
+          jokes, the moments where everything felt lighter just because you were
+          there. You have a way of making people feel seen and cared for, and
+          I’m really lucky to call you my friend. I hope this year gives you
+          everything you deserve and more, happiness, peace, and moments that
+          make you smile as hard as you make everyone else smile. Always here
+          for you. I love you asshole ♡.
+        </p>
+      </div>
+    </div>
+  </body>
+</html>
